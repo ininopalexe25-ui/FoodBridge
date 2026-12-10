@@ -1,0 +1,7 @@
+.git
+.gitignore
+.env
+.env.*
+.vscode
+README.md
+node_modules

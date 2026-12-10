@@ -1,0 +1,614 @@
+/* ============================================================
+   JalurPangan — Tema Visual
+   ============================================================ */
+:root {
+    --jp-green-900: #0b3d24;
+    --jp-green-800: #0f5132;
+    --jp-green-700: #157347;
+    --jp-green-600: #198754;
+    --jp-green-500: #20c997;
+    --jp-ink: #1f2937;
+    --jp-muted: #6b7280;
+    --jp-surface: #ffffff;
+    --jp-bg: #f4f7f5;
+    --jp-border: #e5ebe6;
+    --jp-shadow: 0 12px 34px rgba(15, 81, 50, .08);
+    --jp-shadow-sm: 0 6px 18px rgba(15, 81, 50, .06);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--jp-bg);
+    color: var(--jp-ink);
+}
+
+a {
+    color: var(--jp-green-700);
+}
+
+a:hover {
+    color: var(--jp-green-800);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-jalur {
+    background: linear-gradient(105deg, var(--jp-green-900) 0%, var(--jp-green-800) 45%, var(--jp-green-600) 100%);
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+}
+
+.navbar-jalur .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    letter-spacing: -.02em;
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .22);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.brand-copy small {
+    display: block;
+    font-size: .66rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .62);
+}
+
+.navbar-jalur .nav-link {
+    border-radius: 999px;
+    padding: .48rem .8rem !important;
+    color: rgba(255, 255, 255, .82) !important;
+    font-weight: 500;
+    font-size: .92rem;
+    transition: background .18s ease, color .18s ease;
+}
+
+.navbar-jalur .nav-link:hover,
+.navbar-jalur .nav-link.active {
+    background: rgba(255, 255, 255, .14);
+    color: #fff !important;
+}
+
+.navbar-jalur .navbar-toggler {
+    border: 1px solid rgba(255, 255, 255, .3);
+    padding: .4rem .55rem;
+    border-radius: 10px;
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    color: rgba(255, 255, 255, .9);
+    font-size: .82rem;
+}
+
+.user-chip .avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .2);
+    font-weight: 700;
+    font-size: .72rem;
+}
+
+/* ---------- Cards & typography ---------- */
+.card {
+    border: 1px solid var(--jp-border);
+    border-radius: 18px;
+    box-shadow: var(--jp-shadow-sm);
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+    font-weight: 600;
+}
+
+.card-header:first-child {
+    border-radius: 18px 18px 0 0;
+}
+
+.card-body {
+    padding: 1.35rem;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--jp-green-700);
+    margin-bottom: .55rem;
+}
+
+.section-title {
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: var(--jp-green-900);
+}
+
+.text-muted-soft {
+    color: var(--jp-muted) !important;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    padding: clamp(2rem, 5vw, 4.25rem);
+    background:
+        radial-gradient(circle at 88% 12%, rgba(32, 201, 151, .28), transparent 32%),
+        radial-gradient(circle at 12% 92%, rgba(255, 255, 255, .12), transparent 34%),
+        linear-gradient(120deg, var(--jp-green-900), var(--jp-green-800) 48%, var(--jp-green-600));
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(11, 61, 36, .22);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -110px;
+    top: -110px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 0 0 44px rgba(255, 255, 255, .04), 0 0 0 88px rgba(255, 255, 255, .03);
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.04;
+}
+
+.hero .lead {
+    color: rgba(255, 255, 255, .82);
+    max-width: 34rem;
+}
+
+.badge-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.hero-panel {
+    position: relative;
+    z-index: 1;
+    border-radius: 22px;
+    padding: 1.15rem;
+    background: rgba(255, 255, 255, .11);
+    border: 1px solid rgba(255, 255, 255, .2);
+    backdrop-filter: blur(10px);
+}
+
+.hero-panel-inner {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .94);
+    color: var(--jp-ink);
+    padding: 1rem;
+}
+
+.flow-item {
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+    padding: .7rem 0;
+}
+
+.flow-item + .flow-item {
+    border-top: 1px dashed var(--jp-border);
+}
+
+.flow-icon {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #e8f7ef;
+    color: var(--jp-green-700);
+    font-size: 1.1rem;
+}
+
+.flow-item strong {
+    display: block;
+    font-size: .88rem;
+}
+
+.flow-item span {
+    display: block;
+    font-size: .76rem;
+    color: var(--jp-muted);
+}
+
+/* ---------- Feature card ---------- */
+.feature-card {
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    box-shadow: var(--jp-shadow-sm);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--jp-shadow);
+}
+
+.feature-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e8f7ef, #d3f1e1);
+    color: var(--jp-green-800);
+    font-size: 1.45rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h5 {
+    font-weight: 750;
+    letter-spacing: -.015em;
+}
+
+.feature-card p {
+    color: var(--jp-muted);
+    font-size: .9rem;
+    margin-bottom: 0;
+}
+
+/* ---------- Metrics ---------- */
+.metric-card {
+    height: 100%;
+    padding: 1.15rem 1.25rem;
+    border-radius: 16px;
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    box-shadow: var(--jp-shadow-sm);
+}
+
+.metric-label {
+    color: var(--jp-muted);
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+    color: var(--jp-green-900);
+}
+
+.metric-note {
+    color: var(--jp-muted);
+    font-size: .76rem;
+}
+
+/* ---------- Steps ---------- */
+.step-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 0;
+}
+
+.step-number {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--jp-green-600);
+    color: #fff;
+    font-weight: 800;
+    font-size: .9rem;
+}
+
+.step-card h6 {
+    margin: 0 0 .2rem;
+    font-weight: 750;
+}
+
+.step-card p {
+    margin: 0;
+    color: var(--jp-muted);
+    font-size: .87rem;
+}
+
+/* ---------- Dashboard headings ---------- */
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+.page-heading h2,
+.page-heading h3 {
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.page-heading p {
+    margin: .25rem 0 0;
+    color: var(--jp-muted);
+    font-size: .9rem;
+}
+
+.role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: #e8f7ef;
+    border: 1px solid #c9ebd9;
+    color: var(--jp-green-800);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+.table {
+    font-size: .9rem;
+    --bs-table-bg: transparent;
+}
+
+.table thead th {
+    border-bottom: 1px solid var(--jp-border);
+    color: var(--jp-muted);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table > :not(caption) > * > * {
+    padding: .8rem .65rem;
+    border-bottom-color: #eef2ef;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background: #f3faf6;
+}
+
+.badge {
+    font-weight: 600;
+}
+
+.monitor-pre {
+    background: #0f1f18;
+    color: #b9f6d5;
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: .78rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 0;
+}
+
+/* ---------- Forms ---------- */
+.form-label {
+    font-weight: 600;
+    font-size: .86rem;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #dbe5de;
+    border-radius: 12px;
+    padding: .68rem .85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--jp-green-500);
+    box-shadow: 0 0 0 .2rem rgba(32, 201, 151, .14);
+}
+
+.btn {
+    border-radius: 11px;
+    font-weight: 600;
+}
+
+.btn-success {
+    background: linear-gradient(180deg, var(--jp-green-600), var(--jp-green-700));
+    border-color: var(--jp-green-700);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background: var(--jp-green-800);
+    border-color: var(--jp-green-800);
+}
+
+/* ---------- Auth pages ---------- */
+.auth-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--jp-surface);
+    border: 1px solid var(--jp-border);
+    box-shadow: var(--jp-shadow);
+}
+
+.auth-side {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background:
+        radial-gradient(circle at 82% 14%, rgba(32, 201, 151, .34), transparent 35%),
+        linear-gradient(135deg, var(--jp-green-900), var(--jp-green-700));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.auth-side h2 {
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.auth-side p {
+    color: rgba(255, 255, 255, .78);
+}
+
+.auth-side-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .75rem;
+}
+
+.auth-side-list li {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    font-size: .88rem;
+    color: rgba(255, 255, 255, .9);
+}
+
+.auth-side-list .check {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+    font-size: .7rem;
+}
+
+.auth-main {
+    padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.demo-login-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .55rem;
+}
+
+.demo-login-grid .btn {
+    padding: .55rem .4rem;
+    font-size: .78rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: 2.5rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--jp-border);
+    color: var(--jp-muted);
+    font-size: .82rem;
+}
+
+.site-footer strong {
+    color: var(--jp-green-800);
+}
+
+/* ---------- Misc ---------- */
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.hero-cta .btn-light {
+    color: var(--jp-green-900);
+    font-weight: 700;
+}
+
+.hero-cta .btn-outline-light:hover {
+    color: var(--jp-green-900);
+}
+
+@media (max-width: 991.98px) {
+    .navbar-jalur .navbar-collapse {
+        padding-top: .85rem;
+    }
+
+    .navbar-jalur .navbar-nav {
+        gap: .15rem;
+    }
+
+    .navbar-jalur .user-chip {
+        margin-top: .5rem;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-side {
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        border-radius: 22px;
+        padding: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1.05rem;
+    }
+
+    .demo-login-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h2,
+    .page-heading h3 {
+        font-size: 1.4rem;
+    }
+}
