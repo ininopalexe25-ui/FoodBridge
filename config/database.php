@@ -437,7 +437,13 @@ function getDb(): PostgresClient
     $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s;sslmode=%s', $host, $port, $dbname, $sslmode);
 
     if (isset($queryParams['channel_binding']) && is_string($queryParams['channel_binding']) && $queryParams['channel_binding'] !== '') {
-        $dsn .= ';channel_binding=' . $queryParams['channel_binding'];
+        $cb = strtolower(trim($queryParams['channel_binding']));
+        // PgBouncer pooler Neon tidak selalu mengirim SCRAM-SHA-256-PLUS ke libpq;
+        // pakai 'prefer' agar tetap terenkripsi (sslmode=require) tanpa gagal handshake.
+        if ($cb === 'require' && strpos($host, '-pooler.') !== false) {
+            $cb = 'prefer';
+        }
+        $dsn .= ';channel_binding=' . $cb;
     }
     if (isset($queryParams['options']) && is_string($queryParams['options']) && $queryParams['options'] !== '') {
         $dsn .= ';options=' . $queryParams['options'];

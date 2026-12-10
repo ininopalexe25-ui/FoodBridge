@@ -181,7 +181,7 @@ foreach ($checks as $c) {
         <div class="card-header bg-dark text-white">Info Aplikasi</div>
         <div class="card-body">
             <p class="mb-1"><strong>base_url():</strong> <code><?= htmlspecialchars(base_url()) ?></code></p>
-            <p class="mb-1"><strong>Folder proyek:</strong> <code><?= htmlspecialchars(dirname(__DIR__)) ?></code></p>
+            <p class="mb-1"><strong>Folder proyek:</strong> <code><?= htmlspecialchars(__DIR__) ?></code></p>
             <p class="mb-0"><strong>DocumentRoot:</strong> <code><?= htmlspecialchars((string) ($_SERVER['DOCUMENT_ROOT'] ?? '-')) ?></code></p>
         </div>
     </div>
