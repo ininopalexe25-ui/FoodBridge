@@ -445,8 +445,21 @@ function getDb(): PostgresClient
         }
         $dsn .= ';channel_binding=' . $cb;
     }
-    if (isset($queryParams['options']) && is_string($queryParams['options']) && $queryParams['options'] !== '') {
-        $dsn .= ';options=' . $queryParams['options'];
+    $options = isset($queryParams['options']) && is_string($queryParams['options'])
+        ? trim($queryParams['options'])
+        : '';
+
+    // libpq < 14 (seperti pada container AlmaLinux 9 vercel-php) belum mengirim TLS SNI,
+    // sehingga Neon memerlukan parameter options=endpoint=<segmen-pertama-host>.
+    if (strpos($host, 'neon.tech') !== false && strpos($options, 'endpoint=') === false) {
+        $endpointId = explode('.', $host, 2)[0];
+        if (strpos($endpointId, 'ep-') === 0) {
+            $options = trim($options . ' endpoint=' . $endpointId);
+        }
+    }
+
+    if ($options !== '') {
+        $dsn .= ';options=' . $options;
     }
 
     try {
