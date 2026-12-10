@@ -1,45 +1,48 @@
 /* ============================================================
-   JalurPangan — Editorial Botanical Design System
-   Warm alabaster paper (#F7F5F0), linen surfaces (#EFECE4),
-   deep pine-charcoal ink (#111C16), botanical emerald (#186A3B),
-   velvety pine-obsidian dark panels (#0E1913), Fraunces + Urbanist + DM Mono.
+   JalurPangan — Nordic Winter-Pine Design System
+   Crisp winter porcelain (#F3F7FB), glacial mist surfaces (#E7EFF6),
+   deep pine-slate ink (#0F1D1C), alpine evergreen (#176348),
+   soft ice-sky accents (#7BB5DF), velvety pine-night panels (#0B1718),
+   Fraunces + Urbanist + DM Mono.
    ============================================================ */
 
 :root {
-    /* Warm Editorial Botanical Palette */
-    --p-bg: #f7f5f0;
-    --p-bg-frosted: rgba(247, 245, 240, 0.86);
-    --p-surface: #efece4;
-    --p-surface-subtle: #f4f1ea;
-    --p-elevated: #fffdf9;
-    --p-ink: #111c16;
-    --p-muted: #59665e;
-    --p-muted-soft: #75827a;
+    /* Nordic Winter-Pine Palette */
+    --p-bg: #f3f7fb;
+    --p-bg-frosted: rgba(243, 247, 251, 0.84);
+    --p-surface: #e7eff6;
+    --p-surface-subtle: #eff4f9;
+    --p-elevated: #ffffff;
+    --p-ink: #0f1d1c;
+    --p-muted: #52646c;
+    --p-muted-soft: #6e8089;
 
-    /* Primary Botanical Emerald */
-    --p-accent: #186a3b;
-    --p-accent-bright: #21864c;
+    /* Primary Alpine Evergreen + Glacial Frost */
+    --p-accent: #176348;
+    --p-accent-bright: #218260;
     --p-accent-ink: #ffffff;
-    --p-action: #186a3b;
+    --p-action: #176348;
     --p-action-ink: #ffffff;
-    --p-action-hover: #12532e;
-    --p-accent-soft: #e9f4ed;
-    --p-accent-soft-2: rgba(24, 106, 59, 0.09);
-    --p-accent-line: rgba(24, 106, 59, 0.24);
+    --p-action-hover: #104d37;
+    --p-accent-soft: #e6f4ee;
+    --p-accent-soft-2: rgba(23, 99, 72, 0.09);
+    --p-accent-line: rgba(23, 99, 72, 0.24);
+    --p-frost: #7bb5df;
+    --p-frost-soft: rgba(123, 181, 223, 0.16);
 
-    /* Warm Harvest Honey (subtle secondary highlight) */
+    /* Warm Winter Hearth Gold (status menunggu) */
     --p-gold: #b87716;
     --p-gold-soft: #fdf5e6;
     --p-gold-line: rgba(184, 119, 22, 0.28);
 
-    /* Inverse Pine-Obsidian Surfaces */
-    --p-inv-bg: #0e1913;
-    --p-inv-surface: #16261d;
-    --p-inv-elevated: #1c3025;
-    --p-inv-ink: #f6f4ee;
-    --p-inv-muted: #9eb0a5;
-    --p-inv-line: rgba(235, 244, 238, 0.12);
-    --p-inv-accent: #7ad59c;
+    /* Inverse Alpine Night Surfaces */
+    --p-inv-bg: #0b1718;
+    --p-inv-surface: #132527;
+    --p-inv-elevated: #193133;
+    --p-inv-ink: #f3f7fb;
+    --p-inv-muted: #98aeb5;
+    --p-inv-line: rgba(214, 234, 248, 0.14);
+    --p-inv-accent: #7fd6b5;
 
     /* Semantic States */
     --p-danger: #b42318;
@@ -126,8 +129,8 @@ body {
     color: var(--p-ink);
     background-color: var(--p-bg);
     background-image:
-        radial-gradient(65% 420px at 85% 0%, rgba(24, 106, 59, 0.045), transparent 70%),
-        radial-gradient(50% 360px at 10% 0%, rgba(184, 119, 22, 0.035), transparent 70%);
+        radial-gradient(65% 440px at 85% 0%, rgba(123, 181, 223, 0.16), transparent 70%),
+        radial-gradient(50% 360px at 12% 0%, rgba(23, 99, 72, 0.065), transparent 70%);
     background-repeat: no-repeat;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -595,9 +598,9 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     padding: clamp(52px, 6.5vw, 84px) 0 0;
     background:
-        radial-gradient(62% 52% at 50% 0%, rgba(24, 106, 59, 0.095), transparent 72%),
-        radial-gradient(38% 34% at 84% 16%, rgba(184, 119, 22, 0.075), transparent 70%),
-        radial-gradient(34% 30% at 16% 22%, rgba(33, 134, 76, 0.055), transparent 70%),
+        radial-gradient(62% 52% at 50% 0%, rgba(123, 181, 223, 0.22), transparent 72%),
+        radial-gradient(40% 36% at 84% 16%, rgba(23, 99, 72, 0.09), transparent 70%),
+        radial-gradient(34% 30% at 14% 20%, rgba(154, 206, 242, 0.18), transparent 70%),
         var(--p-bg);
 }
 
@@ -710,20 +713,20 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--p-accent-bright);
 }
 
-/* Sunlit Botanical Stage + Velvety Pine-Obsidian App Window */
+/* Glacial Frost Stage + Velvety Alpine-Night App Window */
 .hero-stage {
     position: relative;
     margin-top: clamp(36px, 4.5vw, 52px);
     padding: clamp(22px, 3.2vw, 40px) clamp(16px, 3.2vw, 40px) 0;
     border-radius: 26px 26px 0 0;
-    border: 1px solid rgba(24, 106, 59, 0.16);
+    border: 1px solid rgba(100, 158, 204, 0.28);
     border-bottom: 0;
     background:
-        radial-gradient(85% 95% at 84% 0%, rgba(33, 134, 76, 0.24), transparent 56%),
-        radial-gradient(75% 85% at 14% 8%, rgba(184, 119, 22, 0.15), transparent 56%),
-        repeating-linear-gradient(90deg, rgba(17, 28, 22, 0.025) 0 1px, transparent 1px 64px),
-        linear-gradient(180deg, #dfece3 0%, #eae9df 58%, var(--p-bg) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        radial-gradient(85% 95% at 84% 0%, rgba(123, 181, 223, 0.36), transparent 58%),
+        radial-gradient(75% 85% at 14% 8%, rgba(23, 99, 72, 0.14), transparent 58%),
+        repeating-linear-gradient(90deg, rgba(15, 29, 28, 0.025) 0 1px, transparent 1px 64px),
+        linear-gradient(180deg, #d9e8f5 0%, #e5eef6 58%, var(--p-bg) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
@@ -1372,7 +1375,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .card-header {
     padding: 16px 24px;
-    background: linear-gradient(180deg, #faf8f3 0%, var(--p-surface-subtle) 100%) !important;
+    background: linear-gradient(180deg, #fafcfe 0%, var(--p-surface-subtle) 100%) !important;
     color: var(--p-ink) !important;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-display);
@@ -1680,8 +1683,8 @@ h1, h2, h3, h4, h5, h6 {
 .auth-side {
     padding: clamp(30px, 4vw, 50px);
     background:
-        radial-gradient(80% 60% at 92% 8%, rgba(33, 134, 76, 0.3), transparent 62%),
-        radial-gradient(65% 55% at 8% 96%, rgba(184, 119, 22, 0.14), transparent 62%),
+        radial-gradient(80% 60% at 92% 8%, rgba(123, 181, 223, 0.24), transparent 62%),
+        radial-gradient(65% 55% at 8% 96%, rgba(33, 130, 96, 0.22), transparent 62%),
         var(--p-inv-bg);
     color: var(--p-inv-ink);
     display: flex;
@@ -1993,6 +1996,77 @@ h1, h2, h3, h4, h5, h6 {
         grid-template-columns: 42px 1fr;
         gap: 12px;
         padding: 18px 4px;
+    }
+}
+
+/* ---------- Winter Snowfall Canvas & Quiet Toggle Pill ---------- */
+#jp-winter-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1035;
+    transition: opacity 260ms var(--ease);
+}
+
+.winter-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1040;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--p-ink);
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--inset-sheen), 0 8px 20px -10px rgba(15, 29, 28, 0.22);
+    cursor: pointer;
+    transition:
+        background-color var(--m-in) var(--ease),
+        border-color var(--m-in) var(--ease),
+        transform var(--m-in) var(--ease);
+}
+
+.winter-toggle svg {
+    color: var(--p-accent);
+    flex-shrink: 0;
+}
+
+.winter-toggle[aria-pressed="false"] {
+    color: var(--p-muted);
+}
+
+.winter-toggle[aria-pressed="false"] svg {
+    color: var(--p-muted);
+    opacity: 0.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .winter-toggle:hover {
+        background: #ffffff;
+        border-color: var(--p-accent-line);
+        transform: translateY(-1px);
+    }
+
+    .winter-toggle:active {
+        transform: translateY(1px) scale(0.985);
+    }
+}
+
+@media print {
+    #jp-winter-canvas,
+    .winter-toggle {
+        display: none !important;
     }
 }
 
