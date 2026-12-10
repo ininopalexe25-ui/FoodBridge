@@ -104,65 +104,90 @@ foreach ($checks as $c) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-type="software" data-radius="soft" data-buttons="pill">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8f8f8">
     <title>Diagnosa JalurPangan</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231f6b3a'%3E%3Crect x='2' y='2.5' width='20' height='5.5' rx='2.75'/%3E%3Crect x='2' y='9.25' width='14' height='5.5' rx='2.75'/%3E%3Crect x='2' y='16' width='8' height='5.5' rx='2.75'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= base_url('assets/css/style.css') ?>?v=<?= (int) @filemtime(__DIR__ . '/assets/css/style.css') ?>" rel="stylesheet">
 </head>
-<body class="bg-light">
-<main class="container py-4">
-    <h3 class="mb-1">🩺 Diagnosa JalurPangan</h3>
-    <p class="text-muted">Halaman ini memeriksa PHP, file proyek, dan koneksi PostgreSQL (Neon).</p>
+<body>
+<main class="page-shell">
+<div class="jp-wrap">
+    <div class="page-heading">
+        <div>
+            <h1>
+                <span class="page-heading-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </span>
+                Diagnosa JalurPangan
+            </h1>
+            <p>Halaman ini memeriksa PHP, file proyek, dan koneksi PostgreSQL (Neon).</p>
+        </div>
+        <span class="role-pill"><?= $allOk && $dbOk ? 'Sistem Siap' : 'Perlu Periksa' ?></span>
+    </div>
 
-    <div class="alert <?= $allOk && $dbOk ? 'alert-success' : 'alert-danger' ?>">
+    <div class="alert <?= $allOk && $dbOk ? 'alert-success' : 'alert-danger' ?> mb-4" role="alert">
         <?= $allOk && $dbOk ? 'Semua pemeriksaan utama lolos. Aplikasi siap dipakai.' : 'Ada pemeriksaan yang gagal — lihat tabel di bawah.' ?>
     </div>
 
     <div class="card mb-4">
-        <div class="card-header bg-success text-white">Pemeriksaan Sistem</div>
+        <div class="card-header">
+            <h5>Pemeriksaan Sistem</h5>
+        </div>
         <div class="card-body p-0">
-            <table class="table table-bordered mb-0 align-middle">
-                <thead>
-                    <tr><th style="width:40%">Pemeriksaan</th><th>Hasil</th></tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($checks as $c): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($c['label']) ?></td>
-                            <td>
-                                <span class="badge <?= $c['ok'] ? 'bg-success' : 'bg-danger' ?>">
-                                    <?= $c['ok'] ? 'OK' : 'GAGAL' ?>
-                                </span>
-                                <?= htmlspecialchars((string) $c['detail']) ?>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr><th style="width:38%">Pemeriksaan</th><th>Hasil</th></tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($checks as $c): ?>
+                            <tr>
+                                <td class="fw-medium"><?= htmlspecialchars($c['label']) ?></td>
+                                <td>
+                                    <span class="badge <?= $c['ok'] ? 'bg-success' : 'bg-danger' ?> me-2">
+                                        <?= $c['ok'] ? 'OK' : 'GAGAL' ?>
+                                    </span>
+                                    <span class="mono" style="font-size:13.5px;"><?= htmlspecialchars((string) $c['detail']) ?></span>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <?php if ($dbOk): ?>
         <div class="card mb-4">
-            <div class="card-header bg-info text-white">Isi Database</div>
+            <div class="card-header">
+                <h5>Isi Database</h5>
+            </div>
             <div class="card-body">
-                <p class="mb-2">
+                <div class="d-flex flex-wrap gap-2 mb-3">
                     <?php foreach ($tableCounts as $table => $count): ?>
-                        <span class="badge bg-secondary me-1"><?= htmlspecialchars($table) ?>: <?= htmlspecialchars((string) $count) ?></span>
+                        <span class="badge bg-light mono"><?= htmlspecialchars($table) ?>: <?= htmlspecialchars((string) $count) ?></span>
                     <?php endforeach; ?>
-                </p>
+                </div>
                 <?php if ($users !== []): ?>
                 <div class="table-responsive">
-                    <table class="table table-sm table-bordered mb-0">
+                    <table class="table table-hover align-middle mb-0">
                         <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Nama</th></tr></thead>
                         <tbody>
                             <?php foreach ($users as $u): ?>
                                 <tr>
-                                    <td><?= (int) $u['id'] ?></td>
-                                    <td><?= htmlspecialchars((string) $u['username']) ?></td>
-                                    <td><?= htmlspecialchars((string) $u['role']) ?></td>
+                                    <td class="mono text-muted-soft">#<?= (int) $u['id'] ?></td>
+                                    <td class="mono"><?= htmlspecialchars((string) $u['username']) ?></td>
+                                    <td><span class="badge bg-light"><?= htmlspecialchars((string) $u['role']) ?></span></td>
                                     <td><?= htmlspecialchars((string) $u['nama']) ?></td>
                                 </tr>
                             <?php endforeach; ?>
@@ -170,26 +195,29 @@ foreach ($checks as $c) {
                     </table>
                 </div>
                 <?php endif; ?>
-                <p class="text-muted small mb-0 mt-2">
-                    Password tidak ditampilkan. Akun demo memakai password <code>123456</code>.
+                <p class="t-label mb-0 mt-3">
+                    Password tidak ditampilkan. Akun demo memakai password <code class="mono">123456</code>.
                 </p>
             </div>
         </div>
     <?php endif; ?>
 
     <div class="card">
-        <div class="card-header bg-dark text-white">Info Aplikasi</div>
+        <div class="card-header">
+            <h5>Info Aplikasi</h5>
+        </div>
         <div class="card-body">
-            <p class="mb-1"><strong>base_url():</strong> <code><?= htmlspecialchars(base_url()) ?></code></p>
-            <p class="mb-1"><strong>Folder proyek:</strong> <code><?= htmlspecialchars(__DIR__) ?></code></p>
-            <p class="mb-0"><strong>DocumentRoot:</strong> <code><?= htmlspecialchars((string) ($_SERVER['DOCUMENT_ROOT'] ?? '-')) ?></code></p>
+            <p class="mb-2"><strong>base_url():</strong> <code class="mono"><?= htmlspecialchars(base_url()) ?></code></p>
+            <p class="mb-2"><strong>Folder proyek:</strong> <code class="mono"><?= htmlspecialchars(__DIR__) ?></code></p>
+            <p class="mb-0"><strong>DocumentRoot:</strong> <code class="mono"><?= htmlspecialchars((string) ($_SERVER['DOCUMENT_ROOT'] ?? '-')) ?></code></p>
         </div>
     </div>
 
-    <div class="mt-4 d-flex gap-2">
+    <div class="mt-4 d-flex flex-wrap gap-2">
         <a href="<?= base_url('index.php') ?>" class="btn btn-success">Buka Beranda</a>
-        <a href="<?= base_url('auth/login.php') ?>" class="btn btn-outline-success">Buka Login</a>
+        <a href="<?= base_url('auth/login.php') ?>" class="btn btn-outline-secondary">Buka Login</a>
     </div>
+</div>
 </main>
 </body>
 </html>

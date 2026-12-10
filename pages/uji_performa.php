@@ -130,44 +130,51 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-heading">
     <div>
-        <h3>⚡ Benchmark & Analisis Performa</h3>
-        <p>Pengujian simulasi struktur data dengan dataset N = 10, 100, dan 500.</p>
+        <h1>
+            <span class="page-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                </svg>
+            </span>
+            Benchmark &amp; Analisis Performa
+        </h1>
+        <p>Pengujian simulasi 5 struktur data dengan dataset N = 10, 100, dan 500.</p>
     </div>
-    <span class="role-pill">📈 5 Struktur Data</span>
+    <span class="role-pill">5 Struktur Data</span>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Struktur Diuji</div>
+            <div class="metric-label">Struktur diuji</div>
             <div class="metric-value">5</div>
             <div class="metric-note">Linked List · Stack · Queue · Tree · Graph</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Skala Data</div>
+            <div class="metric-label">Skala data</div>
             <div class="metric-value">3</div>
-            <div class="metric-note">N = 10, N = 100, N = 500</div>
+            <div class="metric-note mono">N = 10, 100, 500</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Total Pengujian</div>
+            <div class="metric-label">Total pengujian</div>
             <div class="metric-value">15</div>
-            <div class="metric-note">Waktu (ms) + memori (KB)</div>
+            <div class="metric-note">Waktu (ms) dan memori (KB)</div>
         </div>
     </div>
 </div>
 
 <div class="card mb-4">
-    <div class="card-header bg-success text-white">
-        <h5 class="mb-0">📊 Hasil Benchmark (Waktu ms & Memori KB)</h5>
+    <div class="card-header">
+        <h5>Hasil Benchmark (Waktu ms &amp; Memori KB)</h5>
     </div>
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-hover align-middle">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th>Struktur Data</th>
                         <th>Skala Data</th>
@@ -180,11 +187,11 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php foreach (['linkedlist' => 'Linked List', 'stack' => 'Stack', 'queue' => 'Queue', 'tree' => 'Tree', 'graph' => 'Graph'] as $key => $label): ?>
                         <?php foreach ($scales as $scale): ?>
                             <tr>
-                                <td><?= htmlspecialchars($label) ?></td>
-                                <td><?= $scale ?> data</td>
-                                <td><?= number_format($results[$key][$scale]['time'], 4) ?> ms</td>
-                                <td><?= number_format($results[$key][$scale]['mem'], 2) ?> KB</td>
-                                <td><?= htmlspecialchars($results[$key][$scale]['bigO']) ?></td>
+                                <td class="fw-medium"><?= htmlspecialchars($label) ?></td>
+                                <td class="mono"><?= $scale ?> data</td>
+                                <td class="mono"><?= number_format($results[$key][$scale]['time'], 4) ?> ms</td>
+                                <td class="mono"><?= number_format($results[$key][$scale]['mem'], 2) ?> KB</td>
+                                <td><span class="badge bg-light mono"><?= htmlspecialchars($results[$key][$scale]['bigO']) ?></span></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endforeach; ?>
@@ -196,30 +203,30 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="row g-4">
     <div class="col-lg-6">
-        <div class="card">
-            <div class="card-header bg-info text-white">
-                <h5 class="mb-0">📈 Analisis Big-O</h5>
+        <div class="card h-100">
+            <div class="card-header">
+                <h5>Analisis Big-O</h5>
             </div>
             <div class="card-body">
-                <ul class="list-unstyled">
-                    <li><strong>Linked List:</strong> Insert/search hapus O(n); traversal O(n).</li>
-                    <li><strong>Stack:</strong> Push/pop O(1).</li>
-                    <li><strong>Queue:</strong> Enqueue/dequeue O(1).</li>
-                    <li><strong>Tree:</strong> Build + hitung total O(n).</li>
-                    <li><strong>Graph:</strong> Dijkstra O((V+E) log V), BFS O(V+E).</li>
+                <ul class="list-unstyled d-grid gap-2 mb-0">
+                    <li><strong>Linked List:</strong> Insert/search hapus <span class="mono">O(n)</span>; traversal <span class="mono">O(n)</span>.</li>
+                    <li><strong>Stack:</strong> Push/pop <span class="mono">O(1)</span>.</li>
+                    <li><strong>Queue:</strong> Enqueue/dequeue <span class="mono">O(1)</span>.</li>
+                    <li><strong>Tree:</strong> Build + hitung total <span class="mono">O(n)</span>.</li>
+                    <li><strong>Graph:</strong> Dijkstra <span class="mono">O((V+E) log V)</span>, BFS <span class="mono">O(V+E)</span>.</li>
                 </ul>
             </div>
         </div>
     </div>
     <div class="col-lg-6">
-        <div class="card">
-            <div class="card-header bg-warning text-dark">
-                <h5 class="mb-0">🧪 Catatan</h5>
+        <div class="card h-100">
+            <div class="card-header">
+                <h5>Catatan Pengujian</h5>
             </div>
             <div class="card-body">
-                <ul class="list-unstyled">
+                <ul class="list-unstyled d-grid gap-2 mb-0">
                     <li>Semua struktur data ditulis manual dalam PHP.</li>
-                    <li>Perintah <code>microtime(true)</code> dalam ms dan <code>memory_get_usage()</code> dalam KB.</li>
+                    <li>Pengukuran memakai <code class="mono">microtime(true)</code> (ms) dan <code class="mono">memory_get_usage()</code> (KB).</li>
                 </ul>
             </div>
         </div>

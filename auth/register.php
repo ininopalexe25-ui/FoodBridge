@@ -55,27 +55,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-<div class="row justify-content-center py-4 py-lg-5">
+<div class="row justify-content-center py-3 py-lg-4">
     <div class="col-xl-10">
         <div class="auth-shell">
             <aside class="auth-side">
                 <div>
-                    <span class="badge-soft mb-3">🌱 Bergabung</span>
-                    <h2 class="mb-3">Ambil peran, mulai berbagi.</h2>
-                    <p class="mb-0">
-                        Buat akun sesuai peran Anda. Satu akun cukup untuk mengakses dashboard
-                        dan seluruh fitur JalurPangan.
+                    <div class="auth-side-badge">
+                        <span class="brand-mark-svg" style="width:16px;height:16px;color:#79c996;" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;">
+                                <rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/>
+                                <rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/>
+                                <rect x="2" y="16" width="8" height="5.5" rx="2.75"/>
+                            </svg>
+                        </span>
+                        <span>Pendaftaran Akun</span>
+                    </div>
+                    <h2>Pilih peran dan mulai berbagi</h2>
+                    <p>
+                        Satu akun membuka ruang kerja khusus sesuai peran Anda di JalurPangan: donatur, penerima, atau relawan.
                     </p>
                 </div>
+
                 <ul class="auth-side-list">
-                    <li><span class="check">✓</span><span>Gratis dan tanpa biaya.</span></li>
-                    <li><span class="check">✓</span><span>Data paket tersimpan rapi di PostgreSQL (Neon).</span></li>
-                    <li><span class="check">✓</span><span>Alur klaim dan pengiriman lebih adil.</span></li>
+                    <li>
+                        <span class="check" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.3l2.4 2.4 5.2-5.2"/></svg>
+                        </span>
+                        <span>Tanpa biaya untuk donatur, panti, dan relawan.</span>
+                    </li>
+                    <li>
+                        <span class="check" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.3l2.4 2.4 5.2-5.2"/></svg>
+                        </span>
+                        <span>Data paket tersimpan di PostgreSQL (Neon).</span>
+                    </li>
+                    <li>
+                        <span class="check" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 6.3l2.4 2.4 5.2-5.2"/></svg>
+                        </span>
+                        <span>Klaim diproses sesuai urutan antrean.</span>
+                    </li>
                 </ul>
-                <div class="p-3 rounded-4" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);">
-                    <div style="font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);">Sudah punya akun?</div>
-                    <a href="<?= base_url('auth/login.php') ?>" class="fw-semibold d-inline-block mt-1" style="color:#d8ffe8;">
-                        Login di sini →
+
+                <div class="auth-demo-box">
+                    <div class="auth-demo-label">Sudah memiliki akun?</div>
+                    <a href="<?= base_url('auth/login.php') ?>" style="color:#8ee0aa;font-weight:500;text-decoration:none;">
+                        Masuk ke halaman login →
                     </a>
                 </div>
             </aside>
@@ -83,8 +108,8 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="auth-main">
                 <div class="mb-4">
                     <span class="section-eyebrow">Registrasi</span>
-                    <h3 class="section-title mb-2">Buat akun JalurPangan</h3>
-                    <p class="text-muted-soft mb-0">Isi data berikut untuk mulai menggunakan aplikasi.</p>
+                    <h1 class="section-title mb-2" style="font-size:clamp(26px, 2.5vw, 32px);">Buat akun JalurPangan</h1>
+                    <p class="text-muted-soft mb-0">Lengkapi data berikut untuk mendaftarkan akun baru.</p>
                 </div>
 
                 <?php if ($error !== ''): ?>
@@ -126,11 +151,11 @@ require_once __DIR__ . '/../includes/header.php';
                                    minlength="6" autocomplete="new-password" required>
                         </div>
                     </div>
-                    <button type="submit" class="btn btn-success w-100 py-2 mt-4">Buat Akun</button>
+                    <button type="submit" class="btn btn-success w-100 mt-4">Buat Akun</button>
                 </form>
 
-                <p class="text-center text-muted-soft mt-4 mb-0" style="font-size:.88rem;">
-                    Sudah punya akun? <a href="<?= base_url('auth/login.php') ?>" class="fw-semibold">Login di sini</a>
+                <p class="text-center text-muted-soft mt-4 mb-0" style="font-size:14.5px;">
+                    Sudah punya akun? <a href="<?= base_url('auth/login.php') ?>" class="jp-link">Masuk di sini</a>
                 </p>
             </div>
         </div>

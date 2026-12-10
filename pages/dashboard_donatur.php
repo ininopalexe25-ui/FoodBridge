@@ -237,30 +237,39 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-heading">
     <div>
-        <h3>👨‍🌾 Dashboard Donatur</h3>
-        <p>Catat surplus makanan, pantau stok, dan batalkan aksi terakhir lewat riwayat Undo.</p>
+        <h1>
+            <span class="page-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l1.5-5h15L21 9"/>
+                    <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/>
+                    <path d="M9 20v-6h6v6"/>
+                </svg>
+            </span>
+            Dashboard Donatur
+        </h1>
+        <p>Catat surplus makanan, pantau stok aktif, dan batalkan aksi terakhir lewat riwayat Undo.</p>
     </div>
-    <span class="role-pill">🏪 Role: Donatur</span>
+    <span class="role-pill">Role: Donatur</span>
 </div>
 
 <?php if ($success !== ''): ?>
-    <div class="alert alert-success alert-dismissible fade show"><?= htmlspecialchars($success) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-success alert-dismissible fade show" role="alert"><?= htmlspecialchars($success) ?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div>
 <?php endif; ?>
 <?php if ($error !== ''): ?>
-    <div class="alert alert-danger alert-dismissible fade show"><?= htmlspecialchars($error) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert"><?= htmlspecialchars($error) ?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div>
 <?php endif; ?>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Paket Aktif</div>
+            <div class="metric-label">Paket tercatat</div>
             <div class="metric-value"><?= $jumlahPaket ?></div>
-            <div class="metric-note">Stok surplus yang tersedia</div>
+            <div class="metric-note">Stok surplus yang tersimpan</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Total Porsi</div>
+            <div class="metric-label">Total porsi</div>
             <div class="metric-value"><?= $totalPorsi ?></div>
             <div class="metric-note">Porsi surplus yang siap disalurkan</div>
         </div>
@@ -269,7 +278,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="metric-card">
             <div class="metric-label">Riwayat Undo</div>
             <div class="metric-value"><?= $jumlahUndo ?></div>
-            <div class="metric-note">Aksi yang dapat dibatalkan</div>
+            <div class="metric-note">Aksi terakhir yang dapat dibatalkan</div>
         </div>
     </div>
 </div>
@@ -277,8 +286,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="row g-4">
     <div class="col-lg-5">
         <div class="card mb-4">
-            <div class="card-header bg-success text-white">
-                <h5 class="mb-0">Input Paket Surplus Makanan</h5>
+            <div class="card-header">
+                <h5>Input Paket Surplus Makanan</h5>
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= base_url('pages/dashboard_donatur.php') ?>">
@@ -311,18 +320,18 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="col-lg-7">
         <div class="card mb-4">
-            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-                <h5 class="mb-0">Daftar Stok Aktif</h5>
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h5>Daftar Stok Aktif</h5>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-light text-success"><?= count($listItems) ?> paket</span>
-                    <a href="<?= base_url('pages/linked_list.php') ?>" class="btn btn-sm btn-light">Lihat Semua</a>
+                    <span class="badge bg-light mono"><?= count($listItems) ?> paket</span>
+                    <a href="<?= base_url('pages/linked_list.php') ?>" class="btn btn-sm btn-outline-secondary">Lihat Semua</a>
                 </div>
             </div>
             <div class="card-body">
                 <form method="GET" action="<?= base_url('pages/dashboard_donatur.php') ?>" class="mb-3">
                     <div class="input-group">
-                        <input type="text" class="form-control" name="cari" placeholder="Cari nama paket..." value="<?= htmlspecialchars($kw) ?>">
-                        <button class="btn btn-outline-success" type="submit">Cari</button>
+                        <input type="text" class="form-control" name="cari" placeholder="Cari nama atau ID paket..." value="<?= htmlspecialchars($kw) ?>">
+                        <button class="btn btn-outline-secondary" type="submit">Cari</button>
                     </div>
                 </form>
 
@@ -330,7 +339,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="alert alert-info">
                         Hasil pencarian "<?= htmlspecialchars($kw) ?>":
                         <?php if ($searchResult !== null): ?>
-                            <strong>#<?= (int) ($searchResult['id'] ?? 0) ?> — <?= htmlspecialchars((string) ($searchResult['nama'] ?? '')) ?></strong>
+                            <strong class="mono">#<?= (int) ($searchResult['id'] ?? 0) ?></strong> — <strong><?= htmlspecialchars((string) ($searchResult['nama'] ?? '')) ?></strong>
                         <?php else: ?>
                             <em>tidak ditemukan</em>
                         <?php endif; ?>
@@ -346,32 +355,32 @@ require_once __DIR__ . '/../includes/header.php';
                                 <th>Kategori</th>
                                 <th>Porsi</th>
                                 <th>Status</th>
-                                <th>Aksi</th>
+                                <th class="text-end">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if (count($listItems) > 0): ?>
                                 <?php foreach ($listItems as $p): ?>
                                     <tr>
-                                        <td><?= (int) $p['id'] ?></td>
-                                        <td><?= htmlspecialchars((string) $p['nama']) ?></td>
+                                        <td class="mono text-muted-soft">#<?= (int) $p['id'] ?></td>
+                                        <td class="fw-medium"><?= htmlspecialchars((string) $p['nama']) ?></td>
                                         <td><?= htmlspecialchars((string) ($p['kategori_nama'] ?? '-')) ?></td>
-                                        <td><?= (int) $p['jumlah_portion'] ?></td>
+                                        <td class="mono"><?= (int) $p['jumlah_portion'] ?></td>
                                         <td>
                                             <span class="badge <?= ((string) $p['status'] === 'aktif') ? 'bg-success' : 'bg-secondary' ?>">
                                                 <?= htmlspecialchars((string) $p['status']) ?>
                                             </span>
                                         </td>
-                                        <td>
+                                        <td class="text-end">
                                             <form method="POST" action="<?= base_url('pages/dashboard_donatur.php') ?>" style="display:inline;">
                                                 <input type="hidden" name="paket_id" value="<?= (int) $p['id'] ?>">
-                                                <button type="submit" name="hapus" value="1" class="btn btn-sm btn-danger">Hapus</button>
+                                                <button type="submit" name="hapus" value="1" class="btn btn-sm btn-outline-danger">Hapus</button>
                                             </form>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <tr><td colspan="6" class="text-center text-muted">Belum ada paket surplus. Tambahkan lewat form di samping.</td></tr>
+                                <tr><td colspan="6" class="text-center text-muted py-4">Belum ada paket surplus. Tambahkan lewat form di samping.</td></tr>
                             <?php endif; ?>
                         </tbody>
                     </table>

@@ -148,37 +148,46 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-heading">
     <div>
-        <h3>🏠 Dashboard Penerima (Panti)</h3>
-        <p>Temukan paket makanan yang tersedia dan ajukan klaim untuk panti Anda.</p>
+        <h1>
+            <span class="page-heading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5L12 3l9 7.5"/>
+                    <path d="M5 9.5V20h14V9.5"/>
+                    <path d="M9.5 20v-5.5h5V20"/>
+                </svg>
+            </span>
+            Dashboard Penerima (Panti)
+        </h1>
+        <p>Telusuri paket makanan menurut kategori dan ajukan klaim untuk panti Anda.</p>
     </div>
-    <span class="role-pill">🏠 Role: Penerima</span>
+    <span class="role-pill">Role: Penerima</span>
 </div>
 
 <?php if ($success !== ''): ?>
-    <div class="alert alert-success alert-dismissible fade show"><?= htmlspecialchars($success) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-success alert-dismissible fade show" role="alert"><?= htmlspecialchars($success) ?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div>
 <?php endif; ?>
 <?php if ($error !== ''): ?>
-    <div class="alert alert-danger alert-dismissible fade show"><?= htmlspecialchars($error) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert"><?= htmlspecialchars($error) ?><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div>
 <?php endif; ?>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Total Porsi Kategori</div>
+            <div class="metric-label">Total porsi kategori</div>
             <div class="metric-value"><?= $totalKategori ?></div>
             <div class="metric-note"><?= htmlspecialchars($judulKategori) ?></div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Paket Tersedia</div>
+            <div class="metric-label">Paket tersedia</div>
             <div class="metric-value"><?= $jumlahPaketTampil ?></div>
             <div class="metric-note"><?= $totalPorsiPaketTampil ?> porsi siap diklaim</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="metric-card">
-            <div class="metric-label">Klaim Menunggu</div>
+            <div class="metric-label">Klaim menunggu</div>
             <div class="metric-value"><?= $jumlahAntrean ?></div>
             <div class="metric-note">Menunggu diproses relawan</div>
         </div>
@@ -186,14 +195,14 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <div class="card mb-4">
-    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Paket Tersedia</h5>
-        <span class="badge bg-light text-success"><?= $totalKategori ?> porsi tersedia</span>
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h5>Paket Tersedia</h5>
+        <span class="badge bg-success mono"><?= $totalKategori ?> porsi tersedia</span>
     </div>
     <div class="card-body">
         <form method="GET" action="<?= base_url('pages/dashboard_panti.php') ?>" class="row g-2 align-items-end mb-3">
             <div class="col-md-9">
-                <label for="kategori" class="form-label">Kategori</label>
+                <label for="kategori" class="form-label">Filter Kategori Pangan</label>
                 <select class="form-select" id="kategori" name="kategori">
                     <option value="0" <?= $kategoriTerpilih === 0 ? 'selected' : '' ?>>Semua Kategori</option>
                     <?php foreach ($allNodes as $n): ?>
@@ -208,10 +217,10 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </form>
 
-        <p class="text-muted small mb-2">
-            Kategori terpilih: <strong><?= htmlspecialchars($judulKategori) ?></strong>
+        <p class="t-label mb-3">
+            Kategori terpilih: <strong style="color:var(--p-ink);"><?= htmlspecialchars($judulKategori) ?></strong>
             <?php if ($kategoriIds !== [] && count($kategoriIds) > 1): ?>
-                (termasuk <?= count($kategoriIds) - 1 ?> subkategori)
+                · termasuk <?= count($kategoriIds) - 1 ?> subkategori
             <?php endif; ?>
         </p>
 
@@ -224,19 +233,19 @@ require_once __DIR__ . '/../includes/header.php';
                         <th>Kategori</th>
                         <th>Porsi</th>
                         <th>Status</th>
-                        <th>Aksi</th>
+                        <th class="text-end">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (count($pakets) > 0): ?>
                         <?php foreach ($pakets as $p): ?>
                             <tr>
-                                <td><?= (int) $p['id'] ?></td>
-                                <td><?= htmlspecialchars((string) $p['paket_nama']) ?></td>
+                                <td class="mono text-muted-soft">#<?= (int) $p['id'] ?></td>
+                                <td class="fw-medium"><?= htmlspecialchars((string) $p['paket_nama']) ?></td>
                                 <td><?= htmlspecialchars((string) $p['kategori_nama']) ?></td>
-                                <td><?= (int) $p['jumlah_portion'] ?></td>
+                                <td class="mono"><?= (int) $p['jumlah_portion'] ?></td>
                                 <td><span class="badge bg-success"><?= htmlspecialchars((string) $p['status']) ?></span></td>
-                                <td>
+                                <td class="text-end">
                                     <form method="POST" action="<?= base_url('pages/dashboard_panti.php') ?>" style="display:inline;">
                                         <input type="hidden" name="paket_id" value="<?= (int) $p['id'] ?>">
                                         <input type="hidden" name="kategori" value="<?= $kategoriTerpilih ?>">
@@ -246,7 +255,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <tr><td colspan="6" class="text-center text-muted">Tidak ada paket aktif pada kategori ini.</td></tr>
+                        <tr><td colspan="6" class="text-center text-muted py-4">Tidak ada paket aktif pada kategori ini.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -255,9 +264,9 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <div class="card">
-    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Status Klaim Saya</h5>
-        <span class="badge bg-light text-info"><?= $jumlahAntrean ?> klaim</span>
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h5>Status Klaim Saya</h5>
+        <span class="badge bg-light mono"><?= $jumlahAntrean ?> klaim</span>
     </div>
     <div class="card-body">
         <?php if ($jumlahAntrean > 0): ?>
@@ -274,10 +283,10 @@ require_once __DIR__ . '/../includes/header.php';
                     <tbody>
                         <?php foreach ($queueItems as $item): ?>
                             <tr>
-                                <td><?= htmlspecialchars((string) ($item['nama'] ?? '')) ?></td>
-                                <td><?= (int) ($item['jumlah_portion'] ?? 0) ?></td>
-                                <td><span class="badge bg-warning text-dark">Menunggu</span></td>
-                                <td class="text-muted-soft" style="font-size:.8rem;">
+                                <td class="fw-medium"><?= htmlspecialchars((string) ($item['nama'] ?? '')) ?></td>
+                                <td class="mono"><?= (int) ($item['jumlah_portion'] ?? 0) ?></td>
+                                <td><span class="badge bg-warning">Menunggu</span></td>
+                                <td class="mono text-muted-soft" style="font-size:13px;">
                                     <?= htmlspecialchars((string) ($item['created_at'] ?? '-')) ?>
                                 </td>
                             </tr>
@@ -286,7 +295,9 @@ require_once __DIR__ . '/../includes/header.php';
                 </table>
             </div>
         <?php else: ?>
-            <p class="text-muted mb-0">Belum ada klaim yang menunggu. Pilih paket di atas untuk mengajukan klaim.</p>
+            <div class="empty-state">
+                <p class="mb-0">Belum ada klaim yang menunggu. Pilih paket di atas untuk mengajukan klaim.</p>
+            </div>
         <?php endif; ?>
     </div>
 </div>
